@@ -120,7 +120,7 @@ function ReservarPage() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg pb-20">
       <header
-        className="px-6 pb-12 pt-14 text-primary-foreground"
+        className="px-6 pb-12 pt-14 text-foreground"
         style={{ background: "var(--gradient-header)" }}
       >
         <Link to="/" className="text-xs font-semibold uppercase tracking-[0.25em] opacity-75">
@@ -130,7 +130,7 @@ function ReservarPage() {
       </header>
 
       {confirmation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/75 p-4">
           <div
             role="dialog"
             aria-modal="true"
@@ -234,8 +234,8 @@ function ReservarPage() {
                     active
                       ? "border-primary bg-primary text-primary-foreground"
                       : enabled
-                        ? "border-border bg-background hover:bg-secondary"
-                        : "border-transparent text-muted-foreground/40"
+                        ? "border-border bg-background text-foreground hover:bg-secondary"
+                        : "border-transparent text-muted-foreground/45"
                   }`}
                 >
                   {day}
@@ -334,7 +334,7 @@ function ReservarPage() {
       </section>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/50 p-3 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay/75 p-3 sm:items-center">
           <div className="w-full max-w-md rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
             <h2 className="text-base font-bold uppercase">¿Confirmás tu reserva?</h2>
             <p className="mt-2 text-sm text-muted-foreground">Estás confirmando:</p>

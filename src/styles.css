@@ -61,35 +61,39 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-overlay: var(--overlay);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 }
 
 :root {
   --radius: 1rem;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --background: oklch(0.984 0.008 95);
-  --foreground: oklch(0.24 0.03 240);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.03 240);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.03 240);
-  --primary: oklch(0.52 0.115 190);
-  --primary-foreground: oklch(0.99 0.01 190);
-  --secondary: oklch(0.955 0.015 190);
-  --secondary-foreground: oklch(0.34 0.06 200);
-  --muted: oklch(0.96 0.01 100);
-  --muted-foreground: oklch(0.53 0.02 240);
-  --accent: oklch(0.83 0.16 80);
-  --accent-foreground: oklch(0.28 0.06 60);
-  --destructive: oklch(0.58 0.2 22);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  /* Pantone 289 C (#003DA5) is the app background. */
+  --background: oklch(0.402 0.177 261.2);
+  --foreground: oklch(0.985 0.008 261);
+  --card: oklch(0.5 0.145 261);
+  --card-foreground: oklch(0.985 0.008 261);
+  --popover: oklch(0.5 0.145 261);
+  --popover-foreground: oklch(0.985 0.008 261);
+  /* Pantone 158 C (#F1C400) is the primary action color. */
+  --primary: oklch(0.836 0.171 92);
+  --primary-foreground: oklch(0.284 0.109 258.7);
+  --secondary: oklch(0.5 0.145 261);
+  --secondary-foreground: oklch(0.98 0.01 261);
+  --muted: oklch(0.46 0.14 261);
+  --muted-foreground: oklch(0.87 0.045 261);
+  --accent: oklch(0.56 0.146 259.8);
+  --accent-foreground: oklch(0.98 0.01 261);
+  --destructive: oklch(0.66 0.19 28);
   --destructive-foreground: oklch(0.99 0.01 20);
-  --success: oklch(0.62 0.14 155);
-  --success-foreground: oklch(0.99 0.01 155);
-  --border: oklch(0.9 0.012 220);
-  --input: oklch(0.9 0.012 220);
-  --ring: oklch(0.52 0.115 190);
+  --success: oklch(0.7 0.14 155.6);
+  --success-foreground: oklch(0.16 0.05 155);
+  --border: oklch(1 0 0 / 22%);
+  --input: oklch(1 0 0 / 24%);
+  --ring: oklch(0.78 0.09 261);
+  --overlay: oklch(0.2 0.09 261);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -103,9 +107,9 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
-  --gradient-header: linear-gradient(135deg, oklch(0.45 0.11 200) 0%, oklch(0.58 0.12 175) 100%);
-  --shadow-card: 0 1px 2px oklch(0.24 0.03 240 / 0.04), 0 12px 32px -14px oklch(0.24 0.03 240 / 0.10);
-  --shadow-modal: 0 8px 16px oklch(0.24 0.03 240 / 0.08), 0 32px 64px -16px oklch(0.24 0.03 240 / 0.25);
+  --gradient-header: linear-gradient(180deg, oklch(0.36 0.155 261) 0%, oklch(0.402 0.177 261.2) 100%);
+  --shadow-card: 0 18px 40px -22px oklch(0.12 0.06 261 / 0.7);
+  --shadow-modal: 0 8px 16px oklch(0.1 0.05 261 / 0.35), 0 32px 64px -16px oklch(0.08 0.05 261 / 0.6);
 }
 
 .dark {
@@ -158,5 +162,11 @@
   h1, h2, h3 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-muted-foreground);
+    opacity: 1;
   }
 }

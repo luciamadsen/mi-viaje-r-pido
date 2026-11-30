@@ -90,7 +90,7 @@ function ReservasPage() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-lg pb-20">
       <header
-        className="px-6 pb-12 pt-14 text-primary-foreground"
+        className="px-6 pb-12 pt-14 text-foreground"
         style={{ background: "var(--gradient-header)" }}
       >
         <Link to="/" className="text-xs font-semibold uppercase tracking-[0.25em] opacity-75">
