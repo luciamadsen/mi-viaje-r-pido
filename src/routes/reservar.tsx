@@ -235,7 +235,7 @@ function ReservarPage() {
                       ? "border-primary bg-primary text-primary-foreground"
                       : enabled
                         ? "border-border bg-background text-foreground hover:bg-secondary"
-                        : "border-transparent text-muted-foreground/45"
+                        : "border-transparent text-muted-foreground/70"
                   }`}
                 >
                   {day}
