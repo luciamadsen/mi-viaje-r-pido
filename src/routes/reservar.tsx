@@ -9,6 +9,7 @@ import {
   longLabel,
   monthMatrix,
   monthTitle,
+  parseISODate,
   shortLabel,
 } from "@/lib/shuttle";
 
@@ -35,6 +36,66 @@ export const Route = createFileRoute("/reservar")({
 const WEEK_HEADERS = ["L", "M", "M", "J", "V", "S", "D"];
 
 type Confirmation = { name: string; stop: string; days: { day: string; code: string }[] };
+
+/** A partir de esta cantidad de días, la lista se muestra en chips compactos. */
+const COMPACT_FROM = 4;
+
+/** Días seleccionados agrupados por mes, en el orden que llegan. */
+function monthGroups(days: string[]) {
+  const groups: { key: string; label: string; days: string[] }[] = [];
+  for (const d of days) {
+    const date = parseISODate(d);
+    const key = `${date.getFullYear()}-${date.getMonth()}`;
+    const last = groups[groups.length - 1];
+    if (last && last.key === key) last.days.push(d);
+    else
+      groups.push({
+        key,
+        label: monthTitle(date.getFullYear(), date.getMonth()),
+        days: [d],
+      });
+  }
+  return groups;
+}
+
+/** Lista de días: una por línea si son pocos, chips por mes si son muchos. */
+function DayList({ days, className = "" }: { days: string[]; className?: string }) {
+  if (days.length === 0) return null;
+
+  if (days.length < COMPACT_FROM) {
+    return (
+      <ul className={`space-y-1 text-sm ${className}`}>
+        {days.map((d) => (
+          <li key={d} className="font-semibold">
+            📅 {longLabel(d)}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <div className={`space-y-3 ${className}`}>
+      {monthGroups(days).map((g) => (
+        <div key={g.key}>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            {g.label} · {g.days.length} {g.days.length === 1 ? "día" : "días"}
+          </p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {g.days.map((d) => (
+              <span
+                key={d}
+                className="rounded-full border border-border bg-secondary px-2.5 py-1 text-xs font-semibold"
+              >
+                {shortLabel(d)}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function ReservarPage() {
   const now = useMemo(() => new Date(), []);
@@ -320,16 +381,24 @@ function ReservarPage() {
       {/* Resumen */}
       <section className="px-4 pt-4">
         <div className="rounded-2xl bg-card p-6 shadow-[var(--shadow-card)]">
-          <h2 className="text-sm font-bold uppercase tracking-wide">Estás reservando</h2>
-          <ul className="mt-3 space-y-1 text-sm">
-            {sortedSelected.length === 0 && (
-              <li className="text-muted-foreground">Elegí al menos un día en el calendario.</li>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-sm font-bold uppercase tracking-wide">Estás reservando</h2>
+            {sortedSelected.length > 0 && (
+              <span className="shrink-0 text-xs font-semibold text-muted-foreground">
+                {sortedSelected.length} {sortedSelected.length === 1 ? "día" : "días"}
+              </span>
             )}
-            {sortedSelected.map((d) => (
-              <li key={d} className="font-semibold">
-                📅 {longLabel(d)}
-              </li>
-            ))}
+          </div>
+
+          {sortedSelected.length === 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Elegí al menos un día en el calendario.
+            </p>
+          ) : (
+            <DayList days={sortedSelected} className="mt-3" />
+          )}
+
+          <ul className="mt-3 space-y-1 text-sm">
             <li className={cleanName ? "font-semibold" : "text-muted-foreground"}>
               👤 {cleanName || "Nombre y apellido"}
             </li>
@@ -366,10 +435,8 @@ function ReservarPage() {
           <div className="w-full max-w-md rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
             <h2 className="text-base font-bold uppercase">¿Confirmás tu reserva?</h2>
             <p className="mt-2 text-sm text-muted-foreground">Estás confirmando:</p>
-            <ul className="mt-2 space-y-1 text-sm font-semibold">
-              {sortedSelected.map((d) => (
-                <li key={d}>📅 {longLabel(d)}</li>
-              ))}
+            <DayList days={sortedSelected} className="mt-2" />
+            <ul className="mt-3 space-y-1 text-sm font-semibold">
               <li>📍 {stop}</li>
               <li>👤 {cleanName}</li>
             </ul>
