@@ -52,10 +52,26 @@ function ReservarPage() {
   const weeks = useMemo(() => monthMatrix(year, month), [year, month]);
   const sortedSelected = useMemo(() => [...selected].sort(), [selected]);
 
+  /** Días del mes a la vista que todavía admiten reserva. */
+  const monthSelectable = useMemo(
+    () => weeks.flat().filter((iso): iso is string => !!iso && isSelectableDay(iso)),
+    [weeks],
+  );
+  const allMonthSelected =
+    monthSelectable.length > 0 && monthSelectable.every((d) => selected.includes(d));
+
   function shiftMonth(delta: number) {
     const d = new Date(year, month + delta, 1);
     setYear(d.getFullYear());
     setMonth(d.getMonth());
+  }
+
+  function toggleMonth() {
+    setSelected((prev) =>
+      allMonthSelected
+        ? prev.filter((d) => !monthSelectable.includes(d))
+        : Array.from(new Set([...prev, ...monthSelectable])),
+    );
   }
 
   function toggleDay(iso: string) {
@@ -188,10 +204,22 @@ function ReservarPage() {
       {/* Calendario */}
       <section className="-mt-6 px-4">
         <div className="rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wide">
-              {monthTitle(year, month)}
-            </h2>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <h2 className="text-sm font-bold uppercase tracking-wide">
+                {monthTitle(year, month)}
+              </h2>
+              {monthSelectable.length > 0 && (
+                <button
+                  type="button"
+                  onClick={toggleMonth}
+                  aria-pressed={allMonthSelected}
+                  className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide transition-colors hover:bg-secondary"
+                >
+                  Todo el mes
+                </button>
+              )}
+            </div>
             <div className="flex gap-2">
               <button
                 type="button"
