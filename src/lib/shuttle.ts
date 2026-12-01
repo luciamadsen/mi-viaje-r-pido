@@ -8,9 +8,9 @@ export const STOPS = [
   "06:43 – Av. Santa Fé y Av. Int. Bullrich – Parada colectivo sobre Santa Fé",
   "06:55 – Av. Dorrego 2762 – Puesto de diarios",
   "06:58 – Av. Cabildo (Entre Jorge Newbery y Maure) – Bco. ISBC - Diagnóstico Maipú",
-  "07:05 – Av. Cabildo 2877 (Esq. Congreso) – Puesto de flores",
+  "07:05 – Av. Cabildo y Congreso – Puesto de flores",
   "07:07 – Av. Cabildo y Nuñez – YPF",
-  "07:15 – Av. Cabildo 4899 – GNC",
+  "07:15 – Av. Cabildo 4700 – Shell",
 ] as const;
 
 export const CAPACITY = 24;
